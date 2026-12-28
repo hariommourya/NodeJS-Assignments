@@ -1,0 +1,23 @@
+name: Assignment tests
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+        working-directory: Assignment-3
+      - run: npm install && npm test
+        working-directory: Assignment-4
+      - run: npm install && npm test
+        working-directory: Assignment-5
